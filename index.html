@@ -1,11 +1,809 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>GDI Web Solutions</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDI Web Solutions | Websites for Local Businesses</title>
+  <meta name="description" content="GDI Web Solutions builds, hosts, and manages websites for local businesses for $127/month. Get a clean website with appointment requests, hosting, updates, and domain setup." />
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-2: #0d1b2e;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-2: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --soft: #94a3b8;
+      --brand: #38bdf8;
+      --brand-2: #22c55e;
+      --accent: #f59e0b;
+      --danger: #fb7185;
+      --line: rgba(255, 255, 255, 0.14);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      --radius: 24px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.24), transparent 34rem),
+        radial-gradient(circle at top right, rgba(34, 197, 94, 0.18), transparent 32rem),
+        linear-gradient(180deg, var(--bg), #050914 60%, #030712);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 17, 31, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      font-size: 1.1rem;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #03101f;
+      font-weight: 1000;
+      box-shadow: 0 12px 35px rgba(56, 189, 248, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-weight: 900;
+      transition: 0.2s ease;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #03101f;
+      box-shadow: 0 16px 45px rgba(34, 197, 94, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 55px rgba(56, 189, 248, 0.28);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      padding: 82px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(56, 189, 248, 0.09);
+      color: #bae6fd;
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 8vw, 6.8rem);
+      line-height: 0.9;
+      letter-spacing: -0.08em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 15%, #7dd3fc 48%, #86efac 84%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      max-width: 680px;
+      margin: 24px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+      max-width: 680px;
+    }
+
+    .trust-item {
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 18px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.1rem;
+      margin-bottom: 2px;
+    }
+
+    .mockup {
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transform: rotate(1deg);
+    }
+
+    .mockup-top {
+      display: flex;
+      gap: 8px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .site-preview {
+      padding: 24px;
+    }
+
+    .preview-card {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .preview-hero {
+      min-height: 210px;
+      padding: 28px;
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(8, 145, 178, 0.62)),
+        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .preview-hero h3 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .preview-hero p {
+      margin: 10px 0 0;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .preview-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .mini {
+      min-height: 78px;
+      border-radius: 16px;
+      background: #e2e8f0;
+      padding: 14px;
+      font-weight: 900;
+    }
+
+    .mini span {
+      display: block;
+      margin-top: 5px;
+      font-weight: 700;
+      color: #475569;
+      font-size: 0.85rem;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 0.96;
+      letter-spacing: -0.07em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin: 16px 0 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.16);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .step:before {
+      counter-increment: step;
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #03101f;
+      font-weight: 1000;
+      margin-bottom: 18px;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      letter-spacing: -0.03em;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      padding: 34px;
+      border-radius: 32px;
+      border: 1px solid rgba(34, 197, 94, 0.36);
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.16), rgba(255, 255, 255, 0.06));
+      box-shadow: var(--shadow);
+    }
+
+    .price {
+      display: flex;
+      align-items: end;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .price strong {
+      font-size: clamp(4rem, 8vw, 6rem);
+      line-height: 0.9;
+      letter-spacing: -0.08em;
+    }
+
+    .price span {
+      color: var(--muted);
+      font-weight: 800;
+      padding-bottom: 10px;
+    }
+
+    .included {
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .included li {
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .included li:before {
+      content: "✓";
+      color: #86efac;
+      font-weight: 1000;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .proof {
+      padding: 22px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--line);
+    }
+
+    .proof strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .proof p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form {
+      padding: 28px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    label {
+      display: block;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(3, 7, 18, 0.68);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 14px 15px;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(56, 189, 248, 0.74);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .note {
+      color: var(--soft);
+      font-size: 0.92rem;
+      margin: 12px 0 0;
+    }
+
+    .footer {
+      padding: 34px 0;
+      color: var(--soft);
+      border-top: 1px solid var(--line);
+      background: rgba(0,0,0,0.16);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .pricing,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .cards,
+      .process,
+      .proof-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-row {
+        grid-template-columns: 1fr;
+      }
+
+      .mockup {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .wrap {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+
+      .hero-actions,
+      .btn {
+        width: 100%;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>GDI Web Solutions</h1>
-  <p>Websites, hosting, and monthly website management for local businesses.</p>
-  <p>This site is live through GitHub Pages.</p>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top" aria-label="GDI Web Solutions home">
+        <span class="logo-mark">GDI</span>
+        <span>GDI Web Solutions</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#book">Book a Call</a>
+      </nav>
+      <a class="btn btn-primary" href="#book">Get My Website</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">⚡ Websites built for calls, leads, and appointments</div>
+          <h1><span class="gradient-text">Your local business deserves a website that sells.</span></h1>
+          <p class="hero-copy">GDI Web Solutions builds, hosts, and manages clean websites for local businesses. We help customers find you, trust you, and book with you — without a big upfront project.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#book">Book a Free Website Call</a>
+            <a class="btn btn-secondary" href="#work">See What We Build</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item"><strong>$127/mo</strong>Hosting + updates</div>
+            <div class="trust-item"><strong>No contract</strong>Simple monthly plan</div>
+            <div class="trust-item"><strong>Domain help</strong>We help set it up</div>
+          </div>
+        </div>
+
+        <div class="mockup" id="work">
+          <div class="mockup-top">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="site-preview">
+            <div class="preview-card">
+              <div class="preview-hero">
+                <h3>Modern Local Business Site</h3>
+                <p>Clear services, strong call button, easy appointment requests.</p>
+              </div>
+              <div class="preview-body">
+                <div class="mini">Book Online<span>Turn visitors into appointments</span></div>
+                <div class="mini">Call Now<span>Mobile-friendly buttons</span></div>
+                <div class="mini">Reviews<span>Build trust fast</span></div>
+                <div class="mini">Services<span>Show what you do clearly</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Everything your business needs to look legit online.</h2>
+          <p>We focus on practical websites for real businesses: phone calls, appointment requests, service pages, trust, and fast updates when you need changes.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">🌐</div>
+            <h3>Website build + hosting</h3>
+            <p>A clean, mobile-friendly website published to your domain and kept live for your customers.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📅</div>
+            <h3>Appointment requests</h3>
+            <p>Give customers an easy way to request a call, ask for a quote, or book a consultation.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🛠️</div>
+            <h3>Monthly updates</h3>
+            <p>Need to change prices, services, photos, hours, or contact info? We help manage it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Simple process. Fast launch.</h2>
+          <p>You tell us what colors and style you like. We handle the website, hosting, and domain setup.</p>
+        </div>
+        <div class="process">
+          <article class="step">
+            <h3>Choose your look</h3>
+            <p>Tell us your colors, services, photos, and business details.</p>
+          </article>
+          <article class="step">
+            <h3>We build it</h3>
+            <p>Your website is created around calls, trust, and appointment requests.</p>
+          </article>
+          <article class="step">
+            <h3>Review changes</h3>
+            <p>You request edits and we polish the page before launch.</p>
+          </article>
+          <article class="step">
+            <h3>Go live</h3>
+            <p>We help connect your real domain and keep the site managed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap pricing">
+        <div class="section-head">
+          <h2>One simple monthly price.</h2>
+          <p>No confusing packages. Start with a clean, professional website that gives customers a place to trust you and contact you.</p>
+        </div>
+        <div class="price-card">
+          <div class="eyebrow">Starter plan</div>
+          <div class="price"><strong>$127</strong><span>/month</span></div>
+          <p class="hero-copy" style="font-size: 1.05rem; margin-top: 0;">Built for local businesses that need a real website without a big upfront bill.</p>
+          <ul class="included">
+            <li>Website hosting and monthly management</li>
+            <li>Basic updates and edits</li>
+            <li>Appointment/contact request section</li>
+            <li>Domain setup help</li>
+            <li>Mobile-friendly design</li>
+            <li>No contract</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#book">Book My Website Call</a>
+          </div>
+          <p class="note">Premium domains, paid ads, paid booking tools, and special third-party services are separate if needed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Built for businesses that need customers to act.</h2>
+        </div>
+        <div class="proof-grid">
+          <div class="proof"><strong>Home services</strong><p>HVAC, roofing, pest control, plumbing, cleaning, landscaping, and more.</p></div>
+          <div class="proof"><strong>Beauty and wellness</strong><p>Med spas, massage, skincare, fitness, and appointment-based services.</p></div>
+          <div class="proof"><strong>Pet services</strong><p>Grooming, mobile grooming, training, boarding, and pet care businesses.</p></div>
+          <div class="proof"><strong>Mobile services</strong><p>Detailing, mechanics, windshield repair, junk removal, and on-location services.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="wrap contact">
+        <div class="section-head">
+          <h2>Want a website built for your business?</h2>
+          <p>Request a free website call. Tell us your business name, preferred colors, and what you want customers to do: call, book, request a quote, or send a message.</p>
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="mailto:german@gdiwebsolutions.com?subject=Website%20Call%20Request&body=Hi%20German%2C%0A%0AI%20want%20to%20talk%20about%20a%20website%20for%20my%20business.%0A%0ABusiness%20name%3A%0APhone%3A%0APreferred%20colors%3A%0AWhat%20I%20need%20customers%20to%20do%3A%20Call%20%2F%20Book%20%2F%20Request%20Quote%20%2F%20Other%0A%0AThanks!">Email GDI Web Solutions</a>
+          </div>
+        </div>
+
+        <form class="form" action="mailto:german@gdiwebsolutions.com" method="post" enctype="text/plain">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="Name" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="business">Business name</label>
+              <input id="business" name="Business" placeholder="Business name" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="Phone" placeholder="Best phone number" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="Email" type="email" placeholder="Best email" required />
+            </div>
+            <div class="field">
+              <label for="colors">Preferred colors</label>
+              <input id="colors" name="Preferred colors" placeholder="Blue, black, gold, etc." />
+            </div>
+            <div class="field">
+              <label for="goal">Main goal</label>
+              <select id="goal" name="Main goal">
+                <option>Get more phone calls</option>
+                <option>Book appointments</option>
+                <option>Request quotes</option>
+                <option>Look more professional</option>
+                <option>Replace an old website</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="message">What do you need?</label>
+              <textarea id="message" name="Message" placeholder="Tell us about your business, services, and what you want the website to do."></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Request My Website Call</button>
+          <p class="note">This simple form opens your email app. For a real built-in appointment calendar, replace this with your Calendly, Google Calendar appointment, Tally, or Formspree link.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>© 2026 GDI Web Solutions. Websites for local businesses.</div>
+      <div><a href="mailto:german@gdiwebsolutions.com">german@gdiwebsolutions.com</a> · <a href="https://gdiwebsolutions.com">gdiwebsolutions.com</a></div>
+    </div>
+  </footer>
 </body>
 </html>
